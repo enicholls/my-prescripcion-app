@@ -19,7 +19,7 @@ const CategoriaList = () => {
       return;
     }
     loadCategorias();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [authenticated]);
 
   const loadCategorias = async () => {

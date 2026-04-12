@@ -28,7 +28,7 @@ const ComunidadManage = () => {
       return;
     }
     loadData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [authenticated]);
 
   const loadData = async () => {

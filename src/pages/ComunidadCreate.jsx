@@ -23,7 +23,7 @@ const ComunidadCreate = () => {
     if (!authenticated) {
       return;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [authenticated]);
 
   // Redirect if not authenticated

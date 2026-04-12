@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
 import Button from '../components/Button';
 import { 
-  getMensajesByCategoriaAndComunidad,
+  getMensajesAccionesByCategoriaAndComunidad,
   getBienes,
   getAcciones,
   sendMensaje,
@@ -70,7 +70,7 @@ const MensajeList = () => {
       setError('');
       
       const [mensajesData, bienesData, accionesData] = await Promise.all([
-        getMensajesByCategoriaAndComunidad(uuidcategoria, uuidcomunidad),
+        getMensajesAccionesByCategoriaAndComunidad(uuidcategoria, uuidcomunidad),
         getBienes(),
         getAcciones()
       ]);
@@ -344,36 +344,45 @@ const MensajeList = () => {
                 </div>
               ) : (
                 <div className="mensajes-list">
-                  {mensajes.map((msg) => (
-                    <div key={msg.uuidmensaje} className="mensaje-item">
-                      <div className="mensaje-header">
-                        <div className="mensaje-bien-accion">
-                          <span className="bien-tag">
-                            Bien: {msg.bienDescripcion || msg.uuidbien || 'N/A'}
-                          </span>
-                          <span className="accion-tag">
-                            Acción: {msg.accionDescripcion || msg.uuidaccion || 'N/A'}
+                  {mensajes.map((msg) => {
+                    const isOFRR = msg.codaccion === 'OFRR';
+                    const isSLCR = msg.codaccion === 'SLCR';
+                    return (
+                      <div key={msg.uuidmensaje} className={`mensaje-item ${isOFRR ? 'mensaje-ofrr' : isSLCR ? 'mensaje-slcr' : ''}`}>
+                        <div className="mensaje-header">
+                          <div className="mensaje-bien-accion">
+                            <span className="bien-tag">
+                              Bien: {msg.bienDescripcion || msg.uuidbien || 'N/A'}
+                            </span>
+                            <span className="accion-tag">
+                              Acción: {msg.accionDescripcion || msg.uuidaccion || 'N/A'}
+                            </span>
+                            {msg.codaccion && (
+                              <span className={`codaccion-badge ${isOFRR ? 'codaccion-ofrr' : 'codaccion-slcr'}`}>
+                                {msg.codaccion}
+                              </span>
+                            )}
+                          </div>
+                          <span className="mensaje-date">
+                            {formatDate(msg.fechaCreacion || msg.createdAt)}
                           </span>
                         </div>
-                        <span className="mensaje-date">
-                          {formatDate(msg.fechaCreacion || msg.createdAt)}
-                        </span>
-                      </div>
-                      <div className="mensaje-content">
-                        <p>{msg.mensaje}</p>
-                      </div>
-                      <div className="mensaje-footer">
-                        <span className="emisor-info">
-                          Emisor: {msg.emisorNombre || msg.uuidemisor || 'N/A'}
-                        </span>
-                        {msg.estado !== undefined && (
-                          <span className={`estado-badge estado-${msg.estado}`}>
-                            Estado: {msg.estado}
+                        <div className="mensaje-content">
+                          <p>{msg.mensaje}</p>
+                        </div>
+                        <div className="mensaje-footer">
+                          <span className="emisor-info">
+                            Emisor: {msg.emisorNombre || msg.uuidemisor || 'N/A'}
                           </span>
-                        )}
+                          {msg.estado !== undefined && (
+                            <span className={`estado-badge estado-${msg.estado}`}>
+                              Estado: {msg.estado}
+                            </span>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -431,6 +440,16 @@ const MensajeList = () => {
           box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
         
+        .mensaje-ofrr {
+          border-left: 4px solid #1976d2;
+          background: linear-gradient(135deg, #e3f2fd 0%, white 50%);
+        }
+        
+        .mensaje-slcr {
+          border-left: 4px solid #388e3c;
+          background: linear-gradient(135deg, #e8f5e9 0%, white 50%);
+        }
+        
         .mensaje-header {
           display: flex;
           justify-content: space-between;
@@ -458,6 +477,23 @@ const MensajeList = () => {
         .accion-tag {
           background: #fff3e0;
           color: #e65100;
+        }
+        
+        .codaccion-badge {
+          padding: 0.25rem 0.5rem;
+          border-radius: 4px;
+          font-size: 0.85rem;
+          font-weight: 600;
+        }
+        
+        .codaccion-ofrr {
+          background: #1976d2;
+          color: white;
+        }
+        
+        .codaccion-slcr {
+          background: #388e3c;
+          color: white;
         }
         
         .mensaje-date {

@@ -19,7 +19,7 @@ const ComunidadList = () => {
       return;
     }
     loadComunidades();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [authenticated]);
 
   const loadComunidades = async () => {

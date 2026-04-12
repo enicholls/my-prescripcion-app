@@ -170,8 +170,8 @@ export const removeCategoriaFromComunidad = async (uuidcomunidad, uuidcategoria)
  * @param {string} uuidcomunidad - UUID of the comunidad
  * @returns {Promise} - Array of mensajes
  */
-export const getMensajesByCategoriaAndComunidad = async (uuidcategoria, uuidcomunidad) => {
-  return await apiRequest(`/mensaje/${uuidcategoria}/${uuidcomunidad}/listall`, 'GET');
+export const getMensajesAccionesByCategoriaAndComunidad = async (uuidcategoria, uuidcomunidad) => {
+  return await apiRequest(`/mensajeaccion/${uuidcategoria}/${uuidcomunidad}/listall`, 'GET');
 };
 
 /**
@@ -283,7 +283,7 @@ export default {
   assignCategoriaToComunidad,
   removeCategoriaFromComunidad,
   // Mensaje methods
-  getMensajesByCategoriaAndComunidad,
+  getMensajesAccionesByCategoriaAndComunidad,
   getBienes,
   getAcciones,
   createBien,

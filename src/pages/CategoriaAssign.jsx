@@ -33,7 +33,7 @@ const CategoriaAssign = () => {
       return;
     }
     loadInitialData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [authenticated]);
 
   const loadInitialData = async () => {
@@ -73,7 +73,7 @@ const CategoriaAssign = () => {
     if (selectedComunidad) {
       loadAssignedCategorias(selectedComunidad);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [selectedComunidad]);
 
   const loadAssignedCategorias = async (uuidcomunidad) => {
